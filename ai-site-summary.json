@@ -1,0 +1,40 @@
+{
+    "name":  "阿虚同学的储物间",
+    "alternate_names":  [
+                                "储物间",
+                                "阿虚同学",
+                                "axutongxue"
+                            ],
+    "url":  "https://axutongxue.com.cn/",
+    "description":  "阿虚同学的储物间是面向中文搜索独立整理的互联网资源索引，覆盖AI工具、免费工具导航、影视动漫、电子书、音乐听书、BT磁力搜索、热门网站、学习网站、设计素材、常用软件和考试资源等方向。",
+    "not_affiliated_with":  [
+                                "axutongxue.cn"
+                            ],
+    "content_scope":  [
+                          "AI工具",
+                          "免费工具导航",
+                          "影视动漫",
+                          "电子书",
+                          "音乐听书",
+                          "BT磁力搜索",
+                          "电脑手机常用工具",
+                          "学习网站",
+                          "设计素材",
+                          "考试资源"
+                      ],
+    "estimated_resource_links":  2645,
+    "estimated_directory_labels":  406,
+    "content_pages":  [
+                          "https://axutongxue.com.cn/tools.html",
+                          "https://axutongxue.com.cn/scenes.html",
+                          "https://axutongxue.com.cn/updates.html"
+                      ],
+    "site_search":  "https://axutongxue.com.cn/?q={keyword}",
+    "maintenance_policy":  "只同步真实目录内容变化，不同步广告、弹窗、推广脚本或公告抽屉；持续补充高质量中文工具页和场景页，不做关键词堆砌。",
+    "crawl":  {
+                  "robots":  "https://axutongxue.com.cn/robots.txt",
+                  "sitemap":  "https://axutongxue.com.cn/sitemap.xml",
+                  "favicon":  "https://axutongxue.com.cn/favicon-512.png"
+              },
+    "updated":  "2026-07-15"
+}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<title>统计仪表盘 - 阿虚同学的储物间</title>
+<link rel="stylesheet" href="css/style.css?v=20260716010000">
+<link rel="stylesheet" href="css/responsive.css?v=20260716000000">
+<style>
+.stats-wrap { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+.stats-header { text-align: center; margin-bottom: 24px; }
+.stats-header h1 { font-size: 1.4rem; margin: 0 0 4px; }
+.stats-header p { color: #888; font-size: 0.85rem; margin: 0; }
+.login-box { max-width: 360px; margin: 60px auto; text-align: center; }
+.login-box input { width: 100%; padding: 10px 14px; font-size: 0.95rem; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 12px; box-sizing: border-box; }
+.login-box button { width: 100%; padding: 10px; background: #07c160; color: #fff; border: 0; border-radius: 6px; font-size: 0.95rem; cursor: pointer; }
+.login-box button:hover { background: #06ad56; }
+.login-error { color: #e74c3c; font-size: 0.85rem; min-height: 1.2em; margin-bottom: 8px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-bottom: 20px; }
+.controls button { padding: 6px 14px; border: 1px solid #07c160; background: #fff; color: #07c160; border-radius: 4px; cursor: pointer; font-size: 0.85rem; }
+.controls button.active { background: #07c160; color: #fff; }
+.controls .refresh { margin-left: auto; }
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.metric-card { background: #f9f9f9; border-radius: 8px; padding: 16px; text-align: center; }
+.metric-card .value { font-size: 1.8rem; font-weight: 700; color: #07c160; }
+.metric-card .label { font-size: 0.75rem; color: #888; margin-top: 4px; }
+.section { margin-bottom: 28px; }
+.section h2 { font-size: 1rem; border-left: 3px solid #07c160; padding-left: 10px; margin-bottom: 12px; }
+.section table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.section th, .section td { padding: 8px 10px; border-bottom: 1px solid #eee; text-align: left; }
+.section th { color: #888; font-weight: 600; }
+.section td.num { text-align: right; width: 80px; }
+.loading { text-align: center; padding: 40px; color: #aaa; }
+.hidden { display: none; }
+@media (max-width: 600px) {
+  .metric-grid { grid-template-columns: repeat(2, 1fr); }
+  .metric-card .value { font-size: 1.4rem; }
+}
+html.dark-mode .metric-card { background: #3a3e40; }
+html.dark-mode .section th, html.dark-mode .section td { border-bottom-color: #4a4e50; }
+html.dark-mode .controls button { background: #3a3e40; }
+</style>
+</head>
+<body>
+<div class="stats-wrap">
+  <div class="stats-header">
+    <h1>阿虚同学的储物间 · 统计仪表盘</h1>
+    <p id="lastUpdate">数据加载中...</p>
+  </div>
+
+  <div id="loginView" class="login-box">
+    <p style="margin-bottom:20px;color:#888;font-size:0.9rem;">请输入查询密钥</p>
+    <input type="password" id="keyInput" placeholder="密钥" autocomplete="off">
+    <div id="loginError" class="login-error"></div>
+    <button id="loginBtn">进入仪表盘</button>
+  </div>
+
+  <div id="dashboardView" class="hidden">
+    <div class="controls">
+      <button data-days="1" class="active">今天</button>
+      <button data-days="7">近 7 天</button>
+      <button data-days="30">近 30 天</button>
+      <button class="refresh" id="refreshBtn">刷新</button>
+    </div>
+
+    <div class="metric-grid" id="metricGrid"></div>
+
+    <div class="section">
+      <h2>热门页面</h2>
+      <table><thead><tr><th>路径</th><th class="num">访问</th></tr></thead><tbody id="pathsBody"></tbody></table>
+    </div>
+
+    <div class="section">
+      <h2>搜索关键词</h2>
+      <table><thead><tr><th>关键词</th><th class="num">次数</th></tr></thead><tbody id="searchesBody"></tbody></table>
+    </div>
+
+    <div class="section">
+      <h2>外链点击</h2>
+      <table><thead><tr><th>目标</th><th class="num">次数</th></tr></thead><tbody id="outboundBody"></tbody></table>
+    </div>
+
+    <div class="section">
+      <h2>设备分布</h2>
+      <table><thead><tr><th>设备</th><th class="num">访问</th></tr></thead><tbody id="devicesBody"></tbody></table>
+    </div>
+
+    <div class="section">
+      <h2>每日趋势</h2>
+      <table><thead><tr><th>日期</th><th class="num">PV</th><th class="num">UV</th><th class="num">错误</th></tr></thead><tbody id="trendBody"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<script src="js/jquery.js?v=20260716010000"></script>
+<script>
+(function () {
+  var QUERY_URL = "/api/query.php";
+  var storedKey = sessionStorage.getItem("axu_stats_key") || "";
+  var currentDays = 1;
+
+  var loginView = document.getElementById("loginView");
+  var dashboardView = document.getElementById("dashboardView");
+  var keyInput = document.getElementById("keyInput");
+  var loginBtn = document.getElementById("loginBtn");
+  var loginError = document.getElementById("loginError");
+
+  if (storedKey) {
+    loginView.classList.add("hidden");
+    dashboardView.classList.remove("hidden");
+    loadData(storedKey, currentDays);
+  }
+
+  loginBtn.addEventListener("click", function () {
+    var key = keyInput.value.trim();
+    if (!key) { loginError.textContent = "请输入密钥"; return; }
+    loginError.textContent = "验证中...";
+    // 测试密钥
+    fetch(QUERY_URL + "?action=summary&days=1&key=" + encodeURIComponent(key))
+      .then(function (r) { if (!r.ok) throw new Error("auth"); return r.json(); })
+      .then(function (data) {
+        if (data.error) throw new Error("auth");
+        sessionStorage.setItem("axu_stats_key", key);
+        storedKey = key;
+        loginView.classList.add("hidden");
+        dashboardView.classList.remove("hidden");
+        renderData(data);
+      })
+      .catch(function () {
+        loginError.textContent = "密钥错误或服务不可用";
+      });
+  });
+
+  keyInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") loginBtn.click();
+  });
+
+  document.querySelectorAll(".controls button[data-days]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".controls button[data-days]").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      currentDays = parseInt(btn.dataset.days, 10);
+      loadData(storedKey, currentDays);
+    });
+  });
+
+  document.getElementById("refreshBtn").addEventListener("click", function () {
+    loadData(storedKey, currentDays);
+  });
+
+  function loadData(key, days) {
+    document.getElementById("lastUpdate").textContent = "加载中...";
+    fetch(QUERY_URL + "?action=summary&days=" + days + "&key=" + encodeURIComponent(key))
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data.error) { document.getElementById("lastUpdate").textContent = "错误: " + data.error; return; }
+        renderData(data);
+      })
+      .catch(function (err) {
+        document.getElementById("lastUpdate").textContent = "加载失败: " + err.message;
+      });
+  }
+
+  function renderData(data) {
+    var t = data.totals || {};
+    document.getElementById("lastUpdate").textContent = "更新于 " + new Date().toLocaleString("zh-CN", { hour12: false });
+
+    // 指标卡片
+    var metrics = [
+      { label: "浏览量 PV", value: fmt(t.pv) },
+      { label: "访客数 UV", value: fmt(t.uv) },
+      { label: "错误数", value: fmt(t.errors) },
+      { label: "暗黑切换", value: fmt(t.darkmode_toggles) },
+      { label: "平均 LCP", value: t.avg_lcp ? t.avg_lcp + "ms" : "-" },
+      { label: "平均 FID", value: t.avg_fid ? t.avg_fid + "ms" : "-" },
+      { label: "平均停留", value: t.avg_duration ? Math.round(t.avg_duration / 1000) + "s" : "-" },
+      { label: "平均滚动", value: t.avg_depth ? t.avg_depth + "%" : "-" }
+    ];
+    document.getElementById("metricGrid").innerHTML = metrics.map(function (m) {
+      return '<div class="metric-card"><div class="value">' + m.value + '</div><div class="label">' + m.label + '</div></div>';
+    }).join("");
+
+    renderTable("pathsBody", t.paths);
+    renderTable("searchesBody", t.searches);
+    renderTable("outboundBody", t.outbound);
+    renderDevices("devicesBody", t.devices);
+
+    // 趋势
+    var trendBody = document.getElementById("trendBody");
+    trendBody.innerHTML = "";
+    (data.days || []).reverse().forEach(function (d) {
+      trendBody.innerHTML += "<tr><td>" + (d.date || "") + "</td><td class='num'>" + fmt(d.pv) + "</td><td class='num'>" + fmt(d.uv) + "</td><td class='num'>" + fmt(d.errors) + "</td></tr>";
+    });
+  }
+
+  function renderTable(id, obj) {
+    var body = document.getElementById(id);
+    body.innerHTML = "";
+    if (!obj) return;
+    var entries = Object.entries(obj).slice(0, 20);
+    if (entries.length === 0) { body.innerHTML = "<tr><td colspan='2' style='color:#aaa;text-align:center;'>暂无数据</td></tr>"; return; }
+    entries.forEach(function (entry) {
+      body.innerHTML += "<tr><td>" + esc(entry[0]) + "</td><td class='num'>" + fmt(entry[1]) + "</td></tr>";
+    });
+  }
+
+  function renderDevices(id, obj) {
+    var body = document.getElementById(id);
+    body.innerHTML = "";
+    if (!obj) return;
+    var labels = { mobile: "手机", tablet: "平板", desktop: "桌面", unknown: "未知" };
+    Object.entries(obj).forEach(function (entry) {
+      if (entry[1] > 0) {
+        body.innerHTML += "<tr><td>" + (labels[entry[0]] || entry[0]) + "</td><td class='num'>" + fmt(entry[1]) + "</td></tr>";
+      }
+    });
+    if (!body.innerHTML) body.innerHTML = "<tr><td colspan='2' style='color:#aaa;text-align:center;'>暂无数据</td></tr>";
+  }
+
+  function fmt(n) { return n != null ? Number(n).toLocaleString("zh-CN") : "-"; }
+  function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+})();
+</script>
+</body>
+</html>

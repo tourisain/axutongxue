@@ -1,0 +1,28 @@
+# 敏感文件
+scripts/ftp-pass.txt
+api/config.php
+
+# 统计数据（运行时生成）
+api/data/
+logs/
+
+# 参考文档（非公开）
+.reference/
+AI_HANDOFF.md
+
+# 备份/临时文件
+*.bak
+favicon.ico.bak
+b7e9d6a4f34c4f759d5e3b0a1c824f60.txt
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

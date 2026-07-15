@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<title>BT磁力搜索指南 - 资源搜索方法与工具 | 阿虚同学的储物间</title>
+<meta name="description" content="阿虚同学的储物间整理BT磁力搜索原理（DHT网络、磁力链接格式）、常用磁力搜索引擎、搜索技巧与版权安全提示，仅限公开合法资源。">
+<meta name="keywords" content="阿虚同学的储物间,阿虚同学,axutongxue,BT磁力搜索,磁力链接搜索,资源搜索,种子搜索,BT下载">
+<link rel="canonical" href="https://axutongxue.com.cn/bt-search-guide.html">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css?v=20260716010000">
+<link rel="stylesheet" href="css/responsive.css?v=20260716000000">
+<meta property="og:site_name" content="阿虚同学的储物间">
+<meta property="og:title" content="BT磁力搜索指南 - 资源搜索方法与工具">
+<meta property="og:description" content="阿虚同学的储物间整理BT磁力搜索原理（DHT网络、磁力链接格式）、常用磁力搜索引擎、搜索技巧与版权安全提示，仅限公开合法资源。">
+<meta property="og:url" content="https://axutongxue.com.cn/bt-search-guide.html">
+<meta property="og:image" content="https://axutongxue.com.cn/favicon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BT磁力搜索指南 - 资源搜索方法与工具">
+<meta name="twitter:description" content="阿虚同学的储物间整理BT磁力搜索原理（DHT网络、磁力链接格式）、常用磁力搜索引擎、搜索技巧与版权安全提示，仅限公开合法资源。">
+<meta name="twitter:image" content="https://axutongxue.com.cn/favicon-512.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"BT磁力搜索指南","url":"https://axutongxue.com.cn/bt-search-guide.html","inLanguage":"zh-CN","description":"整理BT磁力搜索原理、常用磁力搜索引擎、搜索技巧与版权安全提示，仅限公开合法资源。","isPartOf":{"@type":"WebSite","name":"阿虚同学的储物间","alternateName":["储物间","阿虚同学","axutongxue"],"url":"https://axutongxue.com.cn/"},"publisher":{"@type":"Organization","name":"阿虚同学的储物间","alternateName":["储物间","阿虚同学","axutongxue"],"logo":{"@type":"ImageObject","url":"https://axutongxue.com.cn/favicon-512.png"}}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"BT磁力搜索指南","inLanguage":"zh-CN","datePublished":"2026-07-15","dateModified":"2026-07-15","author":{"@type":"Organization","name":"阿虚同学的储物间"},"publisher":{"@type":"Organization","name":"阿虚同学的储物间","alternateName":["储物间","阿虚同学","axutongxue"],"logo":{"@type":"ImageObject","url":"https://axutongxue.com.cn/favicon-512.png"}},"isPartOf":{"@type":"WebSite","name":"阿虚同学的储物间","alternateName":["储物间","阿虚同学","axutongxue"],"url":"https://axutongxue.com.cn/"},"mainEntityOfPage":"https://axutongxue.com.cn/bt-search-guide.html"}
+</script>
+<style>
+.page-header{max-width:760px;margin:0 auto;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;font-size:.9rem}
+.page-header a{color:#07c160;text-decoration:none}
+.page-header .site-brand{color:#888}
+.page-wrap{max-width:760px;margin:0 auto;padding:8px 18px 40px;line-height:1.85;font-size:16px;color:#222}
+.page-wrap h1{font-size:1.5rem;line-height:1.4;margin:8px 0 16px}
+.page-wrap h2{font-size:1.15rem;margin:28px 0 10px;border-left:3px solid #07c160;padding-left:10px}
+.page-wrap p{margin:10px 0}
+.page-wrap .lead{color:#666;font-size:.98rem}
+.page-footer{max-width:760px;margin:0 auto;padding:18px;border-top:1px solid #eee;font-size:.85rem;color:#888;text-align:center}
+.page-footer a{color:#07c160}
+@media(max-width:600px){.page-wrap{font-size:15px}.page-wrap h1{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<header class="page-header">
+  <a href="https://axutongxue.com.cn/" class="back-home">← 返回首页</a>
+  <span class="site-brand">阿虚同学的储物间</span>
+</header>
+<main class="page-wrap">
+  <article>
+    <h1>BT磁力搜索指南：资源搜索方法与工具</h1>
+    <p class="lead">BT磁力搜索是找大文件资源的老办法，影视、软件、学习资料都能搜到。阿虚同学的储物间整理了它的原理、常用引擎和使用技巧，帮你少走弯路。需要强调：本页只讲公开资源的搜索方法，不鼓励下载侵权内容。</p>
+
+    <h2>BT磁力搜索原理</h2>
+    <p>BT下载基于P2P协议，文件不存放在某一台服务器，而是分散在所有下载者的电脑里。DHT（分布式哈希表）网络让节点之间无需中心服务器就能互相发现，谁在线、谁有哪个文件都靠它查。磁力链接是一串以magnet:?开头的字符，里面包含文件的哈希值，BT客户端拿到哈希值后就去DHT网络找对应资源。所以磁力搜索本质是查“哪个哈希值对应哪个文件名”，搜索站只是个索引。下载时必须有做种的人在线，否则速度很慢甚至下不动。</p>
+
+    <h2>常用磁力搜索引擎</h2>
+    <p>磁力猫：老牌聚合搜索，资源量大、分类清晰，支持按大小和时间排序，适合找影视剧集。BTSOW：界面简洁，搜索结果直接给磁力链接，更新较快，适合找软件和学习资料。TorrentGalaxy：英文站，影视资源丰富，含蓝光原盘，需要英文关键词搜索。海盗湾（The Pirate Bay）：历史最久的BT站，全球资源，国内访问需稳定网络。动漫花园：专注动漫资源，新番更新快，字幕组资源集中，是动漫爱好者的首选。</p>
+
+    <h2>搜索技巧</h2>
+    <p>关键词组合是关键。搜影视时用“片名 年份 画质”，比如“星际穿越 2014 1080p”，比只搜片名精准得多。搜软件加版本号和系统，比如“Photoshop 2024 Win”。搜剧集加“全集”“S01”或“第x季”。文件类型筛选用扩展名，如“书名 pdf”“专辑 flac”。看到结果先看文件大小是否合理、做种人数是否够多，再做种数多的下，速度有保障。多个引擎交叉搜，命中率更高。</p>
+
+    <h2>版权与安全提示</h2>
+    <p>BT磁力搜索只能用于公开合法资源，比如开源软件、公版影视、CC协议作品和自己备份的文件。下载受版权保护的电影、音乐、付费软件属侵权行为，储物间不鼓励也不提供此类链接。安全方面，下载前注意文件后缀，.exe、.bat这类可执行文件要特别警惕，可能是木马；压缩包先查毒再解压。建议用虚拟机或沙箱跑不熟悉的程序。BT下载会暴露你的IP，公网环境建议配合VPN使用，既保护隐私也避免运营商限速。看到要求付费、注册账号才能“加速下载”的站，基本是套路，磁力链接本身永远是免费的。</p>
+  </article>
+</main>
+<footer class="page-footer">
+  <p>阿虚同学的储物间 © 2026</p>
+  <p>反馈邮箱：<a href="mailto:tourisain@163.com">tourisain@163.com</a></p>
+  <p><a href="https://axutongxue.com.cn/">返回首页</a></p>
+</footer>
+<script src="js/jquery.js?v=20260716010000"></script>
+<script src="js/site-metrics.js?v=20260716000000"></script>
+</body>
+</html>

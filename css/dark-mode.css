@@ -1,0 +1,136 @@
+@charset "UTF-8";
+
+/* Smooth transition for dark mode toggle (prevents hard flash on switch) */
+html,
+body,
+#footer,
+#siteProfile,
+#seoLinks,
+a,
+.menu,
+#bgCanvas,
+.recommendation-modal,
+.recommendation-card {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+html,
+body {
+  background-color: #2e3234 !important;
+}
+
+#bgCanvas {
+  background-color: #2e3234 !important;
+}
+
+
+#footer {
+  color: #fff !important;
+}
+
+#footer .feedback-channel,
+#footer .feedback-channel a {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+#siteProfile,
+#siteProfile strong,
+#siteProfile h1,
+#seoFaq,
+#seoLinks a {
+  color: #fff !important;
+}
+
+#seoLinks a {
+  background: transparent !important;
+  border-color: #fff !important;
+}
+
+a {
+  color: #fff !important;
+}
+
+.menu {
+  border-left: 1px solid #fff !important;
+}
+
+#bottomSearch {
+  background-color: unset !important;
+  opacity: 1 !important;
+}
+
+#split {
+  color: #fff !important;
+}
+
+.result {
+  background: dodgerblue !important;
+}
+
+.darkmode-toggle--white {
+  border: none;
+  background: none;
+}
+
+.fa-file-text-o {
+  color: powderblue !important;
+}
+
+.fa-weixin,
+.fa-tree {
+  color: #fff;
+}
+
+.fa-linux {
+  color: darkgray;
+}
+
+.fa-windows {
+  color: steelblue !important;
+}
+
+.bei {
+  filter: invert(1);
+}
+
+.forkit .tag {
+  color: #000 !important;
+  background: whitesmoke !important;
+}
+
+.dark {
+  opacity: 1;
+}
+
+.light {
+  opacity: 0;
+}
+
+.recommendation-modal {
+  background: rgba(4, 7, 8, 0.58) !important;
+}
+
+.recommendation-card {
+  background: rgba(41, 46, 48, 0.97) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #fff !important;
+}
+
+.recommendation-card h2,
+.recommendation-copy,
+.recommendation-kicker {
+  color: #fff !important;
+}
+
+.recommendation-close,
+.recommendation-skip {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.recommendation-close:hover,
+.recommendation-close:focus-visible,
+.recommendation-skip:hover,
+.recommendation-skip:focus-visible {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #fff !important;
+}
