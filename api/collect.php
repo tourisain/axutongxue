@@ -180,8 +180,23 @@ function sanitizeData($data, $type) {
 
 function loadSummary($file) {
     if (file_exists($file)) {
-        $data = json_decode(file_get_contents($file), true);
-        if (is_array($data)) return $data;
+        // JSONL 模式：读取最后一行作为当前 summary
+        $lines = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if (!empty($lines)) {
+            $data = json_decode(end($lines), true);
+            if (is_array($data)) {
+                // 兼容旧版：visitors 可能被存成整数，恢复为空数组
+                if (!isset($data['visitors']) || !is_array($data['visitors'])) {
+                    $data['visitors'] = [];
+                }
+                // 恢复临时字段
+                if (!isset($data['_duration_sum'])) $data['_duration_sum'] = 0;
+                if (!isset($data['_duration_count'])) $data['_duration_count'] = 0;
+                if (!isset($data['_depth_sum'])) $data['_depth_sum'] = 0;
+                if (!isset($data['_depth_count'])) $data['_depth_count'] = 0;
+                return $data;
+            }
+        }
     }
     return [
         'date' => date('Y-m-d'),
@@ -251,7 +266,10 @@ function updateSummary(&$summary, $record) {
 function saveSummary($file, $summary) {
     // 移除临时字段
     unset($summary['_duration_sum'], $summary['_duration_count'], $summary['_depth_sum'], $summary['_depth_count']);
-    // visitors 数组可能很大，只保留数量（uv 已记录）
-    $summary['visitors'] = count($summary['visitors']);
-    file_put_contents($file, json_encode($summary, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
+    // visitors 保留为数组（UV 数量有限，不会无限增长）；uv 字段单独记录数量
+    $summary['uv'] = count($summary['visitors'] ?? []);
+    // JSONL 追加模式（服务器宝塔环境不支持覆盖写入，只支持 FILE_APPEND）
+    // 每次保存追加一行完整 summary 快照，读取时取最后一行作为当前状态
+    $line = json_encode($summary, JSON_UNESCAPED_UNICODE) . "\n";
+    @file_put_contents($file, $line, FILE_APPEND | LOCK_EX);
 }

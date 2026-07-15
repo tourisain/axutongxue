@@ -43,7 +43,10 @@ function getSummary($days) {
         $date = date('Ymd', strtotime("-$i days"));
         $file = DATA_DIR . '/summary-' . $date . '.json';
         if (!file_exists($file)) continue;
-        $data = json_decode(file_get_contents($file), true);
+        // JSONL 模式：summary 文件为追加写入的多行快照，取最后一行作为当日最终状态
+        $lines = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if (empty($lines)) continue;
+        $data = json_decode(end($lines), true);
         if (!is_array($data)) continue;
         $result['days'][] = $data;
         $result['totals']['pv'] += $data['pv'] ?? 0;
@@ -95,5 +98,11 @@ function getRecent($limit) {
     $file = DATA_DIR . '/events-' . $today . '.jsonl';
     if (!file_exists($file)) return [];
     $lines = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-    return array_slice(array_reverse($lines), 0, $limit);
+    $events = [];
+    foreach (array_reverse($lines) as $line) {
+        $decoded = json_decode($line, true);
+        if (is_array($decoded)) $events[] = $decoded;
+        if (count($events) >= $limit) break;
+    }
+    return $events;
 }
