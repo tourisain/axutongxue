@@ -1,9 +1,20 @@
-# 敏感文件
-scripts/ftp-pass.txt
-api/config.php
+# 后端核心代码（不公开）
+api/
 
-# 统计数据（运行时生成）
-api/data/
+# 运维脚本（隐私，包含 FTP 路径等内部信息）
+scripts/
+
+# 统计与 PWA 核心功能（不公开）
+stats.html
+js/site-metrics.js
+js/sw.js
+
+# 安全密钥与 AI/SEO 内部配置（隐私）
+axu-seo-2026.txt
+ai-site-summary.json
+llms.txt
+
+# 日志与运行时数据（运行时生成）
 logs/
 
 # 参考文档（非公开）
