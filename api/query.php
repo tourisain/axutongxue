@@ -41,7 +41,8 @@ function getSummary($days) {
     $allLcp = []; $allFid = []; $allDur = []; $allDepth = [];
     for ($i = 0; $i < $days; $i++) {
         $date = date('Ymd', strtotime("-$i days"));
-        $file = DATA_DIR . '/summary-' . $date . '.json';
+        // 使用 .jsonl 扩展名（与 collect.php 一致，服务器对 .json 有写入限制）
+        $file = DATA_DIR . '/summary-' . $date . '.jsonl';
         if (!file_exists($file)) continue;
         // JSONL 模式：summary 文件为追加写入的多行快照，取最后一行作为当日最终状态
         $lines = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);

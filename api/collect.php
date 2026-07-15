@@ -71,7 +71,8 @@ if (!is_array($events)) {
 }
 
 $today = date('Ymd');
-$summaryFile = DATA_DIR . '/summary-' . $today . '.json';
+// 使用 .jsonl 扩展名（服务器对 .json 文件有写入限制，.jsonl 可正常 FILE_APPEND）
+$summaryFile = DATA_DIR . '/summary-' . $today . '.jsonl';
 
 // 加载当日汇总
 $summary = loadSummary($summaryFile);
@@ -269,7 +270,7 @@ function saveSummary($file, $summary) {
     // visitors 保留为数组（UV 数量有限，不会无限增长）；uv 字段单独记录数量
     $summary['uv'] = count($summary['visitors'] ?? []);
     // JSONL 追加模式（服务器宝塔环境不支持覆盖写入，只支持 FILE_APPEND）
-    // 每次保存追加一行完整 summary 快照，读取时取最后一行作为当前状态
+    // 使用 .jsonl 扩展名（.json 扩展名被服务器限制写入）
     $line = json_encode($summary, JSON_UNESCAPED_UNICODE) . "\n";
-    @file_put_contents($file, $line, FILE_APPEND | LOCK_EX);
+    file_put_contents($file, $line, FILE_APPEND | LOCK_EX);
 }
