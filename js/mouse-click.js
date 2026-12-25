@@ -16,16 +16,12 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!container || reduceMotion) return;
 
-  var canvas = document.createElement('canvas');
-  var context = canvas.getContext('2d');
-  if (!context) return;
-
-  canvas.style.cssText = 'display:block;width:100vw;height:100vh;pointer-events:none;will-change:transform;';
-  container.appendChild(canvas);
-
-  var colors = ['#5ee4ff', '#f44033', '#ffeb3b', '#F38630', '#FA6900', '#f403e8', '#F9D423'];
+  var canvas = null;
+  var context = null;
   var particles = [];
   var rafId = 0;
+
+  var colors = ['#5ee4ff', '#f44033', '#ffeb3b', '#F38630', '#FA6900', '#f403e8', '#F9D423'];
   var maxParticles = 50;
 
   function random(min, max) {
@@ -38,6 +34,7 @@
   }
 
   function resize() {
+    if (!canvas || !context) return;
     var ratio = window.devicePixelRatio || 1;
     canvas.width = Math.floor(window.innerWidth * ratio);
     canvas.height = Math.floor(window.innerHeight * ratio);
@@ -63,6 +60,7 @@
 
   function draw() {
     rafId = 0;
+    if (!canvas || !context) return;
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.globalCompositeOperation = 'lighter';
 
@@ -100,11 +98,33 @@
   }
 
   function handlePress(event) {
+    // 装饰动效被关闭（设置里关闭 / 打开设置面板暂存）时不产生粒子
+    if (window.axuFx && !window.axuFx.enabled()) return;
     if (shouldIgnore(event.target)) return;
     for (var i = 0, count = random(15, 20); i < count; i++) {
       spawn(event.clientX, event.clientY);
     }
     if (!rafId) rafId = requestAnimationFrame(draw);
+  }
+
+  function init() {
+    if (canvas && canvas.parentNode) return;
+    // 当前应关闭时保持不点亮
+    if (window.axuFx && !window.axuFx.enabled()) return;
+    if (container.querySelector('canvas')) return;
+    canvas = document.createElement('canvas');
+    context = canvas.getContext('2d');
+    if (!context) { canvas = null; context = null; return; }
+    canvas.style.cssText = 'display:block;width:100vw;height:100vh;pointer-events:none;will-change:transform;';
+    container.appendChild(canvas);
+    resize();
+    if (particles.length && !rafId) rafId = requestAnimationFrame(draw);
+  }
+
+  function stop() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
+    particles = [];
   }
 
   document.addEventListener(window.PointerEvent ? 'pointerdown' : 'mousedown', handlePress);
@@ -113,11 +133,19 @@
     if (document.hidden && rafId) {
       cancelAnimationFrame(rafId);
       rafId = 0;
-    } else if (!document.hidden && particles.length && !rafId) {
+    } else if (!document.hidden && !(window.axuFx && !window.axuFx.enabled()) && particles.length && !rafId) {
       rafId = requestAnimationFrame(draw);
     }
   });
 
   window.addEventListener('resize', resize, { passive: true });
-  resize();
+
+  // 控制器（供设置面板实时启停；若加载时处于关闭态，可在重新开启时按需点亮）
+  if (typeof window.axuFx !== 'undefined' && window.axuFx.register) {
+    window.axuFx.register('click', {
+      start: function () { init(); },
+      stop: function () { stop(); }
+    });
+  }
+  init();
 })();

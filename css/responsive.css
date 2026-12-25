@@ -328,3 +328,100 @@ body > ul {
     width: min(280px, calc(100vw - 20px)) !important;
   }
 }
+
+
+/* 移动端右侧广告位隐藏（避免遮挡），购买按钮缩小 */
+@media (max-width: 900px) {
+  .axu-ad-slot, .axu-ad-stack { display: none !important; }
+}
+@media (max-width: 600px) {
+  .axu-ad-buy-plans { grid-template-columns: 1fr; }
+}
+
+/* ===== 设置面板 - 移动端适配 ===== */
+@media (max-width: 768px) {
+  /* 顶部右侧图标按钮：与手机端 .topSerach 同高（padding 12 + 行高 24.75 + 边框 2 = 38.75），
+     放在 44px 图标带内并与左上深色开关垂直居中对齐 */
+  .settings-icon,
+  .github-link {
+    top:2px;
+    translate:none;
+    min-height:38.75px;
+    padding:6px 12px;
+  }
+  .github-link { right:8px; }
+  .settings-icon { right:55px; }
+  /* padding-bottom 让底部「恢复默认」按钮避开 iPhone 的 home 指示条
+     （index.html 的 viewport 已带 viewport-fit=cover，env() 才会取到非 0 值） */
+  .axu-setting__panel { width:88vw; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .axu-row__txt { font-size:14px; }
+  .axu-row__txt em { font-size:11px; }
+  /* 留言 / 提交产品弹窗：窄屏收窄内边距；输入框 16px 防止 iOS 聚焦时自动放大页面 */
+  .axu-msg-modal { padding:10px; }
+  .axu-msg-box {
+    padding:22px 16px 18px;
+    max-height:calc(100vh - 20px);
+    max-height:calc(100dvh - 20px);
+  }
+  .axu-msg-nick,
+  .axu-msg-text { font-size:16px; }
+  .axu-msg-close { right:8px; top:8px; padding:6px; }
+}
+@media (max-width: 360px) {
+  /* 320~360px 的窄屏：滑杆占比收窄，给右侧数值与操作按钮留出空间 */
+  .axu-range-wrap { width:50%; }
+  .axu-setting__body { padding:6px 14px 14px; }
+  .axu-setting__foot { padding:12px 14px; }
+}
+
+/* 顶部功能按钮（手机窄屏）：4 个按钮排成**一整行横向滑动**。
+   改前是 flex-wrap 换行：左右各预留 46px / 108px 给左上深色开关与右上联系·设置·GitHub 图标，
+   390px 屏上内容宽只剩 216px，而任意两个按钮并排最少要 222px，于是 4 个按钮各占一行、
+   顶栏被撑到 191px 高（约占屏幕 23%），观感上就是"上下四个挤压"。
+   改后：顶部 44px 让给图标带（margin-top 归零，图标带与左上深色开关同一水平线），
+   左右不再预留，按钮保持原尺寸与文案排成一行、可左右滑动。
+   注意：滚动容器是 .topActions 而不是 #top —— #top 是 position:relative 的定位基准，
+   右上两个图标相对它绝对定位；若让 #top 承载 overflow-x，图标会跟着按钮一起被滑走并裁切。 */
+@media (max-width: 768px) {
+  #top {
+    margin-top: 0;
+    padding: 44px 0 6px;
+    box-sizing: border-box;
+  }
+  .topActions {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    /* 右侧 32px 留白 + 20px 渐隐遮罩：滚到最右时最后一个按钮刚好停在渐隐区之外 */
+    padding: 0 32px 0 8px;
+    scroll-padding-inline: 8px;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    /* 右侧渐隐，提示还能横向滑动。遮罩只作用在 .topActions 子树（即 4 个按钮），
+       右上三个图标是它的兄弟节点，不受影响。 */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  .topActions::-webkit-scrollbar {
+    display: none;
+  }
+  .topActions > .topSerach {
+    flex: 0 0 auto;
+    margin: 0;
+    white-space: nowrap;
+    justify-content: center;
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 480px) {
+  /* 手机窄屏：状态文案较长时「提交」按钮换到下一行并占满宽度，避免状态文字被挤成极窄一列 */
+  .axu-msg-foot { flex-wrap: wrap; }
+  .axu-msg-submit { width: 100%; }
+}

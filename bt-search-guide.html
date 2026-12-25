@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K8DEGJPFTX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-K8DEGJPFTX');
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -8,7 +18,7 @@
 <title>BT磁力搜索指南 - 资源搜索方法与工具 | 阿虚同学的储物间</title>
 <meta name="description" content="阿虚同学的储物间整理BT磁力搜索原理（DHT网络、磁力链接格式）、常用磁力搜索引擎、搜索技巧与版权安全提示，仅限公开合法资源。">
 <meta name="keywords" content="阿虚同学的储物间,阿虚同学,axutongxue,BT磁力搜索,磁力链接搜索,资源搜索,种子搜索,BT下载">
-<link rel="canonical" href="https://axutongxue.com.cn/bt-search-guide.html">
+<link rel="canonical" href="https://axutongxue.com.cn/bt-search-guide.html"><link rel="alternate" hreflang="zh-CN" href="https://axutongxue.com.cn/bt-search-guide.html"><meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="shortcut icon" href="/favicon.ico">
@@ -17,7 +27,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="css/style.css?v=20260716010000">
 <link rel="stylesheet" href="css/responsive.css?v=20260716000000">
-<meta property="og:site_name" content="阿虚同学的储物间">
+<meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="阿虚同学的储物间">
 <meta property="og:title" content="BT磁力搜索指南 - 资源搜索方法与工具">
 <meta property="og:description" content="阿虚同学的储物间整理BT磁力搜索原理（DHT网络、磁力链接格式）、常用磁力搜索引擎、搜索技巧与版权安全提示，仅限公开合法资源。">
 <meta property="og:url" content="https://axutongxue.com.cn/bt-search-guide.html">
@@ -32,6 +42,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"BT磁力搜索指南","inLanguage":"zh-CN","datePublished":"2026-07-15","dateModified":"2026-07-15","author":{"@type":"Organization","name":"阿虚同学的储物间"},"publisher":{"@type":"Organization","name":"阿虚同学的储物间","alternateName":["储物间","阿虚同学","axutongxue"],"logo":{"@type":"ImageObject","url":"https://axutongxue.com.cn/favicon-512.png"}},"isPartOf":{"@type":"WebSite","name":"阿虚同学的储物间","alternateName":["储物间","阿虚同学","axutongxue"],"url":"https://axutongxue.com.cn/"},"mainEntityOfPage":"https://axutongxue.com.cn/bt-search-guide.html"}
 </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"BT磁力搜索的原理是什么？","acceptedAnswer":{"@type":"Answer","text":"BT下载基于P2P协议，磁力链接包含文件哈希值，客户端通过DHT网络查找在线做种节点获取文件，所以下载必须有做种的人在线。"}},{"@type":"Question","name":"有哪些常用的磁力搜索引擎？","acceptedAnswer":{"@type":"Answer","text":"磁力猫（聚合搜索）、BTSOW（界面简洁）、TorrentGalaxy（英文影视）、海盗湾（全球老牌）、动漫花园（动漫资源）都是常用引擎。"}},{"@type":"Question","name":"磁力搜索有什么技巧？","acceptedAnswer":{"@type":"Answer","text":"关键词组合是关键：影视用“片名 年份 画质”，软件加版本和系统，剧集加“全集”或季数；看做种人数选资源，多引擎交叉搜命中率更高。"}},{"@type":"Question","name":"BT下载要注意什么安全事项？","acceptedAnswer":{"@type":"Answer","text":"只下载公开合法资源，警惕.exe等可执行文件木马，压缩包先查毒；BT会暴露IP，建议配合VPN使用，付费加速下载的基本是套路。"}}]}
+</script>
 <style>
 .page-header{max-width:760px;margin:0 auto;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;font-size:.9rem}
 .page-header a{color:#07c160;text-decoration:none}
@@ -43,8 +56,13 @@
 .page-wrap .lead{color:#666;font-size:.98rem}
 .page-footer{max-width:760px;margin:0 auto;padding:18px;border-top:1px solid #eee;font-size:.85rem;color:#888;text-align:center}
 .page-footer a{color:#07c160}
+.page-links{max-width:760px;margin:14px auto 0;padding:0 18px;font-size:.85rem;color:#888;text-align:center}
+.page-links a{color:#07c160;margin:0 6px;text-decoration:none;white-space:nowrap}
 @media(max-width:600px){.page-wrap{font-size:15px}.page-wrap h1{font-size:1.3rem}}
 </style>
+<script src="js/site-notice.js?v=20260919240000"></script>
+<script>var _hmt = _hmt || [];(function() {var hm = document.createElement("script");hm.src = "https://hm.baidu.com/hm.js?d4ead1bfa5e17e533237ab90f37a2a20";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm, s);})();</script>
+<script>/*AXU-THEME-BOOT*/(function(){var m=document.cookie.match(/(?:^|;\s*)status=([^;]*)/);var v=m?decodeURIComponent(m[1]):null;var dark=v==='dark'||(v!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(!dark)return;document.documentElement.classList.add('dark-mode');var h='css/dark-mode.css?v=20261005161000';if(document.readyState==='loading'){document.write('<link id="dark-mode-css" rel="stylesheet" href="'+h+'">');}else{var l=document.createElement('link');l.id="dark-mode-css";l.rel="stylesheet";l.href=h;document.head.appendChild(l);}})();</script>
 </head>
 <body>
 <header class="page-header">
@@ -69,12 +87,26 @@
     <p>BT磁力搜索只能用于公开合法资源，比如开源软件、公版影视、CC协议作品和自己备份的文件。下载受版权保护的电影、音乐、付费软件属侵权行为，储物间不鼓励也不提供此类链接。安全方面，下载前注意文件后缀，.exe、.bat这类可执行文件要特别警惕，可能是木马；压缩包先查毒再解压。建议用虚拟机或沙箱跑不熟悉的程序。BT下载会暴露你的IP，公网环境建议配合VPN使用，既保护隐私也避免运营商限速。看到要求付费、注册账号才能“加速下载”的站，基本是套路，磁力链接本身永远是免费的。</p>
   </article>
 </main>
+<nav class="page-links">
+  <a href="https://axutongxue.com.cn/movie-tv-guide.html">观影指南</a>
+  <a href="https://axutongxue.com.cn/music-listening.html">在线听歌</a>
+  <a href="https://axutongxue.com.cn/online-comics.html">在线漫画与听书</a>
+  <a href="https://axutongxue.com.cn/free-software-downloads.html">免费软件下载</a>
+  <a href="https://axutongxue.com.cn/ai-tools.html">AI工具大全</a>
+  <a href="https://axutongxue.com.cn/free-design-resources.html">设计素材</a>
+  <a href="https://axutongxue.com.cn/study-resources.html">学习资料</a>
+  <a href="https://axutongxue.com.cn/ebook-search-guide.html">找电子书</a>
+  <a href="https://axutongxue.com.cn/bt-search-guide.html">BT搜索</a>
+  <a href="https://axutongxue.com.cn/ai-writing-tools.html">AI写作</a>
+  <a href="https://axutongxue.com.cn/video-download.html">视频下载</a>
+  <a href="https://axutongxue.com.cn/browser-tools.html">浏览器扩展</a>
+</nav>
 <footer class="page-footer">
-  <p>阿虚同学的储物间 © 2026</p>
+  <p>阿虚同学的储物间 © 2026</p><p><a href="https://zv001.com/?ref=badge" target="_blank" rel="noopener"><img src="https://zv001.com/badge.svg" alt="Featured on V001" width="184" height="40" loading="lazy"></a></p>
   <p>反馈邮箱：<a href="mailto:tourisain@163.com">tourisain@163.com</a></p>
   <p><a href="https://axutongxue.com.cn/">返回首页</a></p>
 </footer>
-<script src="js/jquery.js?v=20260716010000"></script>
-<script src="js/site-metrics.js?v=20260716000000"></script>
+<script src="js/jquery.js?v=20261005161000"></script>
+<script src="js/site-metrics.js?v=20260914050000"></script>
 </body>
 </html>

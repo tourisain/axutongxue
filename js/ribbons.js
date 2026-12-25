@@ -73,6 +73,7 @@
     this.scroll = 0;
     this.rafId = 0;
     this.scrollPending = false;
+    this.scrollStopTimer = 0;
     this.draw = this.draw.bind(this);
     this.resize = this.resize.bind(this);
     this.onScroll = this.onScroll.bind(this);
@@ -104,6 +105,18 @@
     }
   };
 
+  // 滚动期间暂停逐帧重绘，把主线程让给滚动合成，消除"滑动卡顿/滞后"；
+  // 滚动停止约 200ms 后恢复动画。canvas 停在最后一帧，不影响观感。
+  Ribbons.prototype.pauseDuringScroll = function () {
+    var self = this;
+    this.stop();
+    if (this.scrollStopTimer) window.clearTimeout(this.scrollStopTimer);
+    this.scrollStopTimer = window.setTimeout(function () {
+      self.scrollStopTimer = 0;
+      self.start();
+    }, 200);
+  };
+
   Ribbons.prototype.stop = function () {
     if (this.rafId) {
       window.cancelAnimationFrame(this.rafId);
@@ -121,6 +134,8 @@
   };
 
   Ribbons.prototype.onScroll = function () {
+    // 滚动即暂停彩带重绘，停止后 200ms 恢复（见 pauseDuringScroll）
+    this.pauseDuringScroll();
     // Throttle scroll updates via rAF to avoid jank during fast scrolling
     if (this.scrollPending) return;
     this.scrollPending = true;
@@ -217,6 +232,12 @@
   Ribbons.prototype.draw = function () {
     this.rafId = 0;
     if (document.hidden) return;
+    // 装饰动效被关闭（设置里关闭 / 打开设置面板暂存）时立即停并移除
+    if (window.axuFx && !window.axuFx.enabled()) {
+      this.stop();
+      if (this.canvas && this.canvas.parentNode) this.canvas.parentNode.removeChild(this.canvas);
+      return;
+    }
 
     this.context.clearRect(0, 0, this.width, this.height);
     for (var i = this.ribbons.length - 1; i >= 0; i--) {
@@ -239,5 +260,16 @@
   };
 
   window.Ribbons = Ribbons;
-  new Ribbons();
+  window.__axuRibbons = new Ribbons();
+  if (window.axuFx && window.axuFx.register) {
+    window.axuFx.register('ribbons', {
+      start: function () {
+        var r = window.__axuRibbons;
+        if (!r) return;
+        if (r.canvas && !r.canvas.parentNode) document.body.appendChild(r.canvas);
+        if (!r.rafId) r.start();
+      },
+      stop: function () { if (window.__axuRibbons) window.__axuRibbons.stop(); }
+    });
+  }
 })(window, document);

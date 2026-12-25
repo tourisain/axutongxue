@@ -95,7 +95,7 @@ function setModeCookie(c, d) {
     var expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
     document.cookie = c + "=" + encodeURIComponent(d) + "; expires=" + expires + "; path=/; SameSite=Lax; Secure";
 }
-var darkModeHref = "css/dark-mode.css?v=20260715223035";
+var darkModeHref = "css/dark-mode.css?v=20261005161000";
 function getPreferredMode() {
     var saved = getModeCookie("status");
     if (saved === "dark" || saved === "light") return saved;
@@ -147,8 +147,24 @@ function changemode() {
 ;
 
 $(document).ready(function() {
-  $("a").on("click", function() {
-    $(this).next(".menu").toggle();
+  // 折叠控件无障碍：为带子菜单的分类链接维护 aria-expanded 状态
+  function syncFoldAria() {
+    $("#mainmenu li > a").each(function() {
+      var $m = $(this).next(".menu");
+      if (!$m.length) return;
+      this.setAttribute("aria-expanded", $m.is(":visible") ? "true" : "false");
+    });
+  }
+  // 事件委托：兼容数据驱动后由 nav-manager.js 动态渲染的导航 a 元素
+  $(document).on("click", "a", function() {
+    var $menu = $(this).next(".menu");
+    if ($menu.length) {
+      $menu.toggle();
+      this.setAttribute("aria-expanded", $menu.is(":visible") ? "true" : "false");
+    }
     $('.fa-info-circle').removeClass('touched');
   });
+  syncFoldAria();
+  // nav-manager.js 重建导航后，重新同步折叠状态（自定义事件派发在 window 上）
+  window.addEventListener("axu:nav-loaded", syncFoldAria);
 });

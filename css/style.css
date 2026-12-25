@@ -37,6 +37,16 @@ li ul {
 	text-align:center;
 	margin-top:15px
 }
+/* 顶部功能按钮容器。手机端把它当作横向滚动容器（见 responsive.css），
+   之所以单独包一层而不是直接给 #top 加 overflow-x：#top 是 position:relative 的定位基准，
+   右上角「设置 / GitHub」两个图标都相对它绝对定位，若 #top 自己成为滚动容器，
+   这些图标会跟着按钮一起被滑走并在容器边缘被裁掉。 */
+.topActions {
+	display:flex;
+	flex-wrap:wrap;
+	justify-content:center;
+	align-items:center
+}
 #siteProfile {
 	text-align:center;
 	max-width:900px;
@@ -102,18 +112,6 @@ li ul {
 	font-size:15px;
 	border-radius:4px;
 	margin:0 3px 0 3px
-}
-.github-link {
-	position:absolute;
-	right:23px;
-	top:15px;
-	font-size:20px;
-	color:#333;
-	z-index:2;
-	line-height:1
-}
-.github-link:hover {
-	color:#07c160
 }
 #mainmenu {
 	margin-left: -45px;
@@ -361,6 +359,22 @@ body > ul,
 .fa-info-circle{
 	margin:5px 8px 5px 20px;
 	color: darkgray;
+}
+
+/* 资源描述：常态可见的小字备注。
+ * 此前描述只存在于 notes 自定义属性里（hover 时由 CSS content 生成），
+ * 对搜索引擎与不执行 JS 的 AI 爬虫等于不可见 —— 改成真实文本节点后，
+ * 爬虫可读，用户也能直接看到资源特点。 */
+.axu-item-desc {
+	font-size: 12px;
+	color: #9aa0a6;
+	margin-left: 6px;
+	word-break: break-word;
+}
+html.dark-mode .axu-item-desc { color: #6b7075; }
+@media (max-width: 768px) {
+	/* 移动端密度优先，描述收起，仍保留在 DOM 中供爬虫读取 */
+	.axu-item-desc { display: none; }
 }
 
 .fa-info-circle:hover::after{
@@ -666,3 +680,825 @@ body > ul,
   color: #151b1d;
   outline: none;
 }
+
+
+/* ===== 右侧广告位 ===== */
+.axu-ad-stack {
+  position: fixed;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.axu-ad-slot {
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.axu-ad-label {
+  font-size: 11px;
+  color: #999;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.axu-ad-box {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  cursor: pointer;
+  transition: box-shadow .2s;
+}
+.axu-ad-box:hover { box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.axu-ad-box:focus-visible { outline: 2px solid #07c160; outline-offset: 1px; }
+.axu-ad-img { display: block; width: 100%; height: auto; min-height: 60px; object-fit: contain; background: #fff; }
+.axu-ad-box--text { padding: 16px 12px; text-align: center; }
+.axu-ad-text { font-size: 14px; color: #333; line-height: 1.5; word-break: break-all; }
+html.dark-mode .axu-ad-box { background: #2f3335; border-color: #3a3e40; }
+html.dark-mode .axu-ad-text { color: #e6e6e6; }
+html.dark-mode .axu-ad-label { color: #667; }
+
+/* ===== 购买广告位弹窗 ===== */
+.axu-ad-buy-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,.45);
+}
+.axu-ad-buy-modal.is-open { display: flex; }
+.axu-ad-buy-open { overflow: hidden; }
+.axu-ad-buy-modal__box {
+  position: relative;
+  width: min(480px, 92vw);
+  max-height: 88vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px 26px 24px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.2);
+}
+.axu-ad-buy-modal__close {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  border: 0;
+  background: transparent;
+  font-size: 26px;
+  line-height: 1;
+  color: #999;
+  cursor: pointer;
+}
+.axu-ad-buy-modal__close:hover { color: #333; }
+.axu-ad-buy-modal__title { margin: 0 0 4px; font-size: 20px; color: #222; }
+.axu-ad-buy-modal__sub { margin: 0 0 18px; font-size: 13px; color: #888; }
+.axu-ad-buy-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.axu-ad-buy-plan {
+  padding: 16px 14px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  text-align: center;
+}
+.axu-ad-buy-plan--featured { border-color: #07c160; background: #f0faf5; }
+.axu-ad-buy-plan__name { font-size: 15px; color: #333; margin-bottom: 8px; }
+.axu-ad-buy-plan__price { font-size: 26px; font-weight: 700; color: #07c160; }
+.axu-ad-buy-plan__price small { font-size: 13px; font-weight: 400; color: #888; }
+.axu-ad-buy-plan__desc { font-size: 12px; color: #888; margin-top: 8px; }
+.axu-ad-buy-policy {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #f3c1c1;
+  border-radius: 8px;
+  background: #fdf1f1;
+  color: #c0392b;
+  font-size: 13px;
+}
+.axu-ad-buy-contact { font-size: 12px; color: #888; text-align: center; }
+html.dark-mode .axu-ad-buy-modal { background: rgba(0,0,0,.6); }
+html.dark-mode .axu-ad-buy-modal__box { background: #2f3335; }
+html.dark-mode .axu-ad-buy-modal__title { color: #eee; }
+html.dark-mode .axu-ad-buy-plan { border-color: #3a3e40; }
+html.dark-mode .axu-ad-buy-plan--featured { background: #223b30; border-color: #07c160; }
+html.dark-mode .axu-ad-buy-modal__close { color: #888; }
+
+/* ===== 顶部右侧图标按钮（设置 / GitHub） =====
+   桌面端与 .topSerach 同高（line-height 24.75 + padding 8 + border 2 = 34.75）并在 #top 内垂直居中；
+   手机端尺寸在 responsive.css 中与 .topSerach 一起放大到 38.75。 */
+.settings-icon,
+.github-link {
+	position:absolute;
+	top:50%;
+	translate:0 -50%;
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	box-sizing:border-box;
+	min-width:32px;
+	min-height:34.75px;
+	padding:4px 8px;
+	border:1px solid;
+	border-radius:4px;
+	font-size:15px;
+	color:#000;
+	z-index:2;
+	cursor:pointer;
+	text-decoration:none;
+	-webkit-user-select:none;
+	-moz-user-select:none;
+	user-select:none;
+	transition:color .15s ease;
+}
+.settings-icon .fa,
+.github-link .fa { margin:0; }
+.github-link { right:23px; }
+.settings-icon { right:62px; }
+.settings-icon:hover,
+.github-link:hover { color:#07c160; }
+.settings-icon:active,
+.github-link:active {
+	opacity:.7;
+	scale:.88;
+}
+body.axu-settings-open { overflow:hidden; }
+
+/* ===== 设置悬浮侧滑面板 ===== */
+.axu-setting {
+	position:fixed;
+	top:0; left:0; right:0; bottom:0;
+	z-index:1200;
+	visibility:hidden;
+	pointer-events:none;
+}
+.axu-setting.axu-open { visibility:visible; pointer-events:auto; }
+.axu-setting__backdrop {
+	position:absolute;
+	top:0; left:0; right:0; bottom:0;
+	background:rgba(0,0,0,.4);
+	opacity:0;
+	transition:opacity .25s ease;
+}
+.axu-setting.axu-open .axu-setting__backdrop { opacity:1; }
+.axu-setting__panel {
+	position:absolute;
+	top:0; right:0; bottom:0;
+	width:340px; max-width:88vw;
+	background:#fff;
+	border-left:1px solid #e6e6e6;
+	box-shadow:-8px 0 24px rgba(0,0,0,.08);
+	transform:translateX(100%);
+	transition:transform .28s ease;
+	display:flex;
+	flex-direction:column;
+	overflow:hidden;
+}
+.axu-setting.axu-open .axu-setting__panel { transform:translateX(0); }
+.axu-setting__head {
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	padding:16px 18px;
+	border-bottom:1px solid #e6e6e6;
+	box-sizing:border-box;
+}
+.axu-setting__title { font-size:17px; font-weight:700; color:#111; }
+.axu-setting__close {
+	background:none; border:none; padding:2px 8px;
+	font-size:22px; line-height:1; color:#555; cursor:pointer;
+}
+.axu-setting__close:hover { color:#000; }
+.axu-setting__body { flex:1; overflow-y:auto; padding:6px 18px 18px; box-sizing:border-box; }
+.axu-set-sec { padding:14px 0; border-bottom:1px solid #f0f0f0; }
+.axu-set-sec:last-child { border-bottom:none; }
+.axu-set-title {
+	display:flex; align-items:center; justify-content:space-between; gap:8px;
+	margin:0 0 10px;
+	font-size:13px; font-weight:700; color:#888;
+	letter-spacing:.5px;
+	text-transform:uppercase;
+}
+/* 分节「恢复本节默认」：平时透明，hover / focus 才显形，避免面板里出现一排显眼的次要按钮 */
+.axu-set-reset {
+	background:none; border:none; padding:0;
+	font:inherit; letter-spacing:0; text-transform:none;
+	color:#bbb; cursor:pointer;
+	transition:opacity .15s ease, color .15s ease;
+	opacity:0;
+}
+.axu-set-sec:hover .axu-set-reset,
+.axu-set-reset:focus-visible { opacity:1; }
+.axu-set-reset:hover { color:#c0392b; }
+.axu-row {
+	display:flex; align-items:center; justify-content:space-between;
+	padding:10px 0; cursor:pointer;
+}
+.axu-row__txt { display:flex; flex-direction:column; gap:2px; font-size:15px; color:#111; }
+.axu-row__txt em { font-style:normal; font-size:12px; color:#999; }
+
+/* 开关（黑白极简） */
+.axu-switch {
+	position:relative;
+	flex:none;
+	width:40px; height:22px;
+	border-radius:999px;
+	background:#cfcfcf;
+	cursor:pointer;
+	transition:background .2s ease;
+}
+.axu-switch i {
+	position:absolute;
+	top:2px; left:2px;
+	width:18px; height:18px;
+	border-radius:50%;
+	background:#fff;
+	box-shadow:0 1px 2px rgba(0,0,0,.2);
+	transition:transform .2s ease;
+}
+.axu-switch.axu-on { background:#1f1f1f; }
+.axu-switch.axu-on i { transform:translateX(18px); }
+
+/* 我的常用 */
+/* 上限提到 12 条后需要限高 + 滚动，否则会把同步小节挤出面板可视区 */
+.axu-favs { list-style:none; margin:0; padding:0; max-height:264px; overflow-y:auto; }
+.axu-fav {
+	display:flex; align-items:center; justify-content:space-between;
+	padding:8px 2px; border-bottom:1px solid #f0f0f0;
+}
+.axu-fav:last-child { border-bottom:none; }
+.axu-fav__link {
+	flex:1;
+	font-size:14px; color:#111;
+	overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+	padding-right:8px;
+}
+.axu-fav__link:hover { color:#07c160; }
+/* 条目操作按钮：固定 / 改名 / 移除。三者统一为 24×24 无边框图标按钮 ——
+   面板宽度有限，排三个带边框的小按钮在手机端会显得很嘈杂。
+   注：移除按钮统一走 .axu-fav__op（旧类名 .axu-fav__rm 已不再输出），
+   因此 dark-mode.css 里那两条 html.dark-mode .axu-fav__rm 规则成为未使用规则；
+   不动那边是因为它由 js/jquery.js 动态注入、href 带独立版本号，改它要连带提升
+   jquery.js 版本并波及全站 18 个页面，而收益为零。深色样式在本文件末尾就地补齐。 */
+.axu-fav__ops { display:flex; align-items:center; gap:2px; flex:none; }
+.axu-fav__op {
+	width:24px; height:24px; padding:0; flex:none;
+	display:inline-flex; align-items:center; justify-content:center;
+	background:none; border:1px solid transparent; border-radius:4px;
+	font-size:12px; line-height:1; color:#c4c4c4; cursor:pointer;
+	transition:color .15s ease, background .15s ease;
+}
+.axu-fav__op:hover { color:#111; background:#f0f0f0; }
+.axu-fav__op[data-op="remove"]:hover { color:#c0392b; }
+.axu-fav.is-pinned .axu-fav__op[data-op="pin"] { color:#1f1f1f; }
+.axu-fav.is-pinned .axu-fav__link::before { content:"★ "; color:#c9a227; }
+.axu-favs__filter { margin:2px 0 8px; }
+.axu-favs__add { display:flex; flex-direction:column; gap:6px; margin-top:10px; }
+.axu-favs__add .axu-btn { width:100%; padding:7px 0; }
+.axu-favs__empty { font-size:12px; color:#999; margin:8px 0; }
+.axu-setting__foot { padding:14px 18px; border-top:1px solid #e6e6e6; box-sizing:border-box; }
+.axu-btn {
+	width:100%;
+	background:none; border:1px solid #ccc;
+	font-size:13px; color:#444; cursor:pointer;
+	padding:8px 0; border-radius:6px;
+}
+.axu-btn:hover { color:#c0392b; border-color:#c0392b; }
+.axu-btn--ghost { color:#999; }
+.axu-btn--ghost:hover { color:#c0392b; }
+
+/* 字号步进 */
+.axu-step { display:inline-flex; align-items:center; gap:6px; flex:none; }
+.axu-step__btn {
+	width:30px; height:26px; box-sizing:border-box;
+	background:#fff; border:1px solid #ccc; border-radius:6px;
+	font-size:14px; line-height:1; color:#333; cursor:pointer;
+}
+.axu-step__btn:hover { border-color:#999; }
+.axu-step__btn:disabled { opacity:.4; cursor:not-allowed; }
+.axu-step__val { min-width:40px; text-align:center; font-size:13px; color:#333; }
+
+/* 分段选择（链接打开方式） */
+.axu-seg { display:inline-flex; border:1px solid #ccc; border-radius:6px; overflow:hidden; flex:none; }
+.axu-seg__btn {
+	background:#fff; border:none; padding:6px 12px;
+	font-size:13px; color:#555; cursor:pointer; border-right:1px solid #e6e6e6;
+}
+.axu-seg__btn:last-child { border-right:none; }
+.axu-seg__btn.active { background:#1f1f1f; color:#fff; }
+
+/* 跨设备同步 */
+.axu-sync__status { font-size:12px; color:#666; margin:0 0 8px; }
+.axu-sync__gen { margin-bottom:8px; }
+.axu-sync__bindtoggle { margin-bottom:8px; }
+.axu-sync__enter { display:flex; gap:8px; margin-bottom:8px; }
+.axu-sync__enter .axu-btn { width:auto; flex:none; }
+.axu-sync__enter .axu-input { width:100%; flex:1 1 auto; }
+.axu-input {
+	flex:1; min-width:0;
+	border:1px solid #ccc; border-radius:6px;
+	padding:8px 10px; font-size:14px; color:#111; box-sizing:border-box;
+}
+.axu-input:focus { outline:none; border-color:#1f1f1f; }
+/* 原生 <input type="file"> 的 min-content 宽度由浏览器内部控件决定（Chrome 约 287px），
+   作为块级替换元素时 width:auto 会取该固有宽度，320px 窄屏的面板里会横向撑出 20px。
+   显式 width:100% + min-width:0 让它跟随容器收缩。 */
+.axu-input[type="file"] { width:100%; min-width:0; }
+.axu-sync__ops { display:flex; gap:8px; }
+.axu-sync__ops .axu-btn { width:auto; flex:1; padding:7px 0; }
+.axu-sync__note { font-size:12px; color:#07c160; margin-top:10px; white-space:pre-wrap; word-break:break-all; }
+.axu-sync__note.axu-error { color:#c0392b; }
+
+/* ===== 背景「压暗 / 模糊」滑杆 ===== */
+.axu-row--slider { cursor:default; }
+.axu-range-wrap { display:flex; align-items:center; gap:8px; flex:none; width:54%; min-width:0; }
+.axu-range {
+	-webkit-appearance:none; appearance:none;
+	width:100%; height:4px; margin:0;
+	background:#e0e0e0; border-radius:999px; outline:none; cursor:pointer;
+}
+.axu-range::-webkit-slider-thumb {
+	-webkit-appearance:none; appearance:none;
+	width:14px; height:14px; border:none; border-radius:50%;
+	background:#1f1f1f; cursor:pointer;
+}
+.axu-range::-moz-range-thumb {
+	width:14px; height:14px; border:none; border-radius:50%;
+	background:#1f1f1f; cursor:pointer;
+}
+.axu-range:focus-visible { box-shadow:0 0 0 2px rgba(31,31,31,.25); }
+.axu-range__val {
+	flex:none; min-width:34px; text-align:right;
+	font-size:12px; color:#666; font-variant-numeric:tabular-nums;
+}
+
+/* ===== 同步码常显行 ===== */
+/* 改造前同步码只在生成时用一段状态文字显示一次，关掉面板就永久丢失
+   （而它是跨设备同步的唯一凭证）。现在常显 + 默认打码 + 点击展开 + 一键复制。 */
+.axu-sync__code {
+	display:flex; align-items:center; gap:8px;
+	margin:0 0 8px; padding:8px 10px;
+	background:#f7f7f7; border:1px solid #eee; border-radius:6px;
+}
+.axu-sync__codeval {
+	flex:1; min-width:0;
+	font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+	font-size:12px; color:#111;
+	word-break:break-all; cursor:pointer;
+}
+.axu-sync__code .axu-btn { width:auto; flex:none; padding:4px 10px; font-size:12px; }
+
+/* ===== 面板新增控件的深色样式 =====
+   就地写 html.dark-mode 规则而不去改 dark-mode.css：后者由 js/jquery.js 动态注入，
+   href 上带着独立版本号，改它必须连带提升 jquery.js 的版本号，会波及全站 18 个页面。
+   本文件顶部已有同类先例（html.dark-mode .axu-bg-layer.axu-on）。 */
+html.dark-mode .axu-set-reset { color:#666; }
+html.dark-mode .axu-set-reset:hover { color:#e74c3c; }
+html.dark-mode .axu-range { background:#3a3b3b; }
+html.dark-mode .axu-range::-webkit-slider-thumb { background:#ddd; }
+html.dark-mode .axu-range::-moz-range-thumb { background:#ddd; }
+html.dark-mode .axu-range__val { color:#999; }
+html.dark-mode .axu-sync__code { background:#262727; border-color:#3a3b3b; }
+html.dark-mode .axu-sync__codeval { color:#e6e6e6; }
+html.dark-mode .axu-fav__op { color:#666; }
+html.dark-mode .axu-fav__op:hover { color:#eee; background:#2f3030; }
+html.dark-mode .axu-fav__op[data-op="remove"]:hover { color:#e74c3c; }
+html.dark-mode .axu-fav.is-pinned .axu-fav__op[data-op="pin"] { color:#ddd; }
+
+/* 高对比度模式 */
+html.axu-hc a { text-decoration:underline; text-underline-offset:2px; }
+html.axu-hc a, html.axu-hc a:visited { color:#0033AA; }
+html.axu-hc body { color:#000; }
+html.axu-hc .axu-setting__panel { background:#fff; color:#000; }
+html.axu-hc * { border-color:#333 !important; }
+html.axu-hc .axu-switch { background:#000; }
+
+/* ===== 紧凑布局 ===== */
+body.axu-compact #mainmenu { font-size:15px; }
+body.axu-compact #mainmenu li { line-height:1.55; }
+body.axu-compact #siteProfile { margin-top:8px; }
+body.axu-compact #top { margin-top:8px; }
+
+/* ===== 背景壁纸层（Bing每日 / 自定义） ===== */
+/* 真实固定定位元素层（由 bg-manager.js 的 apply 负责创建与写 backgroundImage）。
+   此前用 html::before 伪元素实现，但根元素伪元素 + position:fixed 在移动端（尤其 iOS Safari）
+   会把尺寸算成 auto、不铺满视口导致壁纸不渲染；改真实元素后移动端可靠铺满。 */
+.axu-bg-layer {
+	position:fixed;
+	left:0; top:0; right:0; bottom:0;
+	z-index:-1;
+	pointer-events:none;
+	background-size:cover;
+	background-position:center;
+	background-repeat:no-repeat;
+}
+/* 压暗叠层：强度由 --axu-bg-dim（0~0.6）控制，变量未设置时透明。
+   2026-09-15 改造：此前只有深色模式才压暗（还是用 background-blend-mode 实现的），
+   浅色用户选到亮色 Bing 图时正文会被糊住，而面板里没有任何旋钮可以自救。
+   现在改为变量驱动，并在设置面板里给出「压暗 / 模糊」两个滑杆。 */
+.axu-bg-layer.axu-on::after {
+	content:'';
+	position:absolute;
+	left:0; top:0; right:0; bottom:0;
+	background:rgba(0,0,0,var(--axu-bg-dim,0));
+}
+/* 深色模式的默认压暗（观感与改造前的 .55 一致）。写成变量而不是固定颜色，
+   这样用户一旦在面板里拖过滑杆，内联变量就会覆盖它；没拖过则沿用这个模式默认值。 */
+html.dark-mode .axu-bg-layer.axu-on { --axu-bg-dim:.55; }
+/* 模糊：filter 会把图像边缘一起糊掉，用轻微放大把软边推出视口 */
+.axu-bg-layer.axu-blur {
+	filter:blur(var(--axu-bg-blur,0px));
+	transform:scale(1.06);
+}
+
+/* ===== 收藏引导浮层 ===== */
+.axu-fav-modal {
+	position:fixed;
+	left:50%; top:50%;
+	transform:translate(-50%,-50%);
+	width:min(440px, 90vw);
+	max-height:84vh;
+	overflow-y:auto;
+	background:#fff;
+	color:#111;
+	border-radius:12px;
+	box-shadow:0 14px 44px rgba(0,0,0,.28);
+	padding:20px 22px;
+	box-sizing:border-box;
+	z-index:1400;
+}
+.axu-fav-modal__head {
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	margin-bottom:12px;
+}
+.axu-fav-modal__title { font-size:17px; font-weight:700; margin:0; }
+.axu-fav-modal__close {
+	background:none; border:none; padding:2px 8px;
+	font-size:22px; line-height:1; color:#555; cursor:pointer;
+}
+.axu-fav-modal__close:hover { color:#000; }
+.axu-fav-modal__url {
+	display:block;
+	width:100%;
+	box-sizing:border-box;
+	margin-bottom:14px;
+	padding:9px 12px;
+	border:1px solid #ddd;
+	border-radius:8px;
+	font-size:13px;
+	color:#333;
+	background:#fafafa;
+	word-break:break-all;
+}
+.axu-fav-modal__step {
+	display:flex;
+	align-items:flex-start;
+	gap:12px;
+	padding:10px 0;
+	border-top:1px solid #f0f0f0;
+}
+.axu-fav-modal__no {
+	flex:none;
+	width:22px; height:22px;
+	display:flex; align-items:center; justify-content:center;
+	background:#07c160; color:#fff;
+	border-radius:50%;
+	font-size:13px; font-weight:700;
+}
+.axu-fav-modal__body { flex:1; font-size:14px; line-height:1.6; color:#333; }
+.axu-fav-modal__body b { color:#111; }
+.axu-fav-modal__body code { background:#f3f3f3; padding:1px 6px; border-radius:5px; font-size:13px; }
+.axu-fav-modal__foot {
+	margin-top:16px;
+	text-align:center;
+	border-top:1px solid #f0f0f0;
+	padding-top:14px;
+}
+
+/* ============ 小贴纸（sticker.js） ============ */
+/* 贴纸轨道：屏幕一侧竖直排列，不遮挡主体内容 */
+.axu-sticker-rail {
+	position:fixed;
+	top:50%;
+	transform:translateY(-50%);
+	display:flex;
+	flex-direction:column;
+	gap:var(--axu-sticker-gap, 10px);
+	z-index:50;
+	max-width:min(160px, 32vw);
+}
+.axu-sticker-rail--left  { left:0; }
+.axu-sticker-rail--right { right:0; }
+.axu-sticker {
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	min-height:var(--axu-sticker-size, 36px);
+	padding:4px 10px;
+	font-size:16px;
+	line-height:1.3;
+	text-align:center;
+	background:#07c160;
+	color:#fff;
+	border-radius:4px;
+	box-shadow:0 1px 4px rgba(0,0,0,.18);
+	word-break:break-word;
+	cursor:default;
+	user-select:none;
+}
+.axu-sticker[role="link"] { cursor:pointer; }
+.axu-sticker[role="link"]:hover { filter:brightness(0.96); }
+.axu-sticker[role="link"]:focus-visible { outline:2px solid rgba(0,0,0,.4); outline-offset:2px; }
+/* 移动端：贴纸缩窄，避免遮挡竖排导航 */
+@media (max-width: 768px) {
+	.axu-sticker-rail { max-width:min(88px, 22vw); top:40%; }
+	.axu-sticker { min-height:calc(var(--axu-sticker-size, 36px) - 6px); font-size:13px; padding:3px 6px; }
+}
+
+/* ============ 站内即时搜索（resource-search.js） ============ */
+.rs-panel {
+	position:fixed;
+	inset:0;
+	z-index:2147483000;
+	display:none;
+	background:rgba(0,0,0,.38);
+	backdrop-filter:blur(1px);
+	-webkit-backdrop-filter:blur(1px);
+	align-items:flex-start;
+	justify-content:center;
+	padding-top:11vh;
+}
+.rs-panel.is-open { display:flex; }
+.rs-box {
+	width:min(620px, 92vw);
+	background:#fff;
+	border-radius:12px;
+	box-shadow:0 18px 50px rgba(0,0,0,.28);
+	overflow:hidden;
+	border:1px solid #e6e6e6;
+}
+.rs-input {
+	display:block;
+	width:100%;
+	box-sizing:border-box;
+	padding:15px 18px;
+	font-size:16px;
+	border:0;
+	border-bottom:1px solid #ececec;
+	outline:none;
+	background:#fff;
+	color:#111;
+}
+.rs-input::placeholder { color:#9aa0a6; }
+.rs-list {
+	max-height:52vh;
+	overflow-y:auto;
+	padding:6px 8px;
+}
+.rs-item {
+	padding:9px 12px;
+	border-radius:8px;
+	cursor:pointer;
+}
+.rs-item.is-active { background:#f2f3f5; }
+/* 鼠标高亮交由 CSS :hover 原生接管（合成器层，滑动零 JS 开销） */
+.rs-item:hover { background:#f1f2f4; }
+/* 鼠标模式下列表隐藏键盘高亮，避免与 :hover 同时出现 */
+#rs-list.mouse .rs-item.is-active { background:transparent; }
+.rs-t {
+	font-size:15px;
+	color:#111;
+	line-height:1.4;
+	display:flex;
+	align-items:baseline;
+	gap:8px;
+	word-break:break-word;
+}
+.rs-t mark { background:#ffe08a; color:#111; border-radius:3px; padding:0 1px; }
+.rs-go { margin-left:auto; font-size:13px; color:#b0b5ba; flex:none; }
+.rs-cat { color:#777; font-size:12px; }
+.rs-meta { margin-top:2px; display:flex; gap:8px; flex-wrap:wrap; align-items:baseline; }
+.rs-note { color:#9aa0a6; font-size:12px; max-width:100%; }
+.rs-empty { padding:16px; text-align:center; color:#9aa0a6; font-size:13px; }
+.rs-footer { padding:8px 14px; border-top:1px solid #f0f0f0; color:#9aa0a6; font-size:12px; }
+/* ============ 搜索列表·丝滑滚动 ============ */
+.rs-list {
+	-webkit-overflow-scrolling: touch; /* iOS/移动端原生动量（惯性缓冲） */
+	overscroll-behavior: contain;       /* 滚到边缘不连带反弹整个页面 */
+	scrollbar-gutter: stable;           /* 预留滚动条，避免出现时版面跳动 */
+	scroll-behavior: smooth;            /* 键盘/程序控制滚动顺滑 */
+}
+.rs-item {
+	content-visibility: auto;            /* 离屏项跳过渲染与重绘，滚动更顺 */
+	contain-intrinsic-size: auto 48px;   /* 抵消 content-visibility 的高度塌陷 */
+	transition: background .12s ease-out;/* 高亮平滑过渡，跟手不拖沓 */
+}
+/* 深色模式 */
+html.dark-mode .rs-box { background:#1e1f22; border-color:#2f3335; }
+html.dark-mode .rs-input { background:#1e1f22; color:#ececec; border-color:#2f3335; }
+html.dark-mode .rs-input::placeholder { color:#6b7075; }
+html.dark-mode .rs-item.is-active { background:#2f3335; }
+html.dark-mode .rs-item:hover { background:#2b2e31; }
+html.dark-mode #rs-list.mouse .rs-item.is-active { background:transparent; }
+html.dark-mode .rs-t { color:#ececec; }
+html.dark-mode .rs-t mark { background:#5d4a00; color:#ffd84d; }
+html.dark-mode .rs-cat { color:#8b9095; }
+html.dark-mode .rs-note { color:#6b7075; }
+html.dark-mode .rs-footer { border-color:#2f3335; color:#6b7075; }
+
+/* ============ 失效反馈 ============ */
+/* 顶部按钮：开启态 */
+.topSerach.is-on {
+	border-color:#e53935;
+	color:#e53935;
+	background:#fff5f5;
+}
+.topSerach.is-on:hover { color:#c62828; }
+/* 反馈模式下：资源链接显示红色下划线（text-decoration 不改变布局，避免重排） */
+body.axu-broken-mode #mainmenu a[href] {
+	text-decoration:underline;
+	text-decoration-color:#e53935;
+	text-decoration-thickness:2px;
+	text-underline-offset:2px;
+	cursor:crosshair;
+}
+body.axu-broken-mode #mainmenu a[href]:hover { color:#e53935; }
+/* 已上报：下划线转灰并阻止重复提交 */
+body.axu-broken-mode #mainmenu a[href].axu-broken-done {
+	text-decoration-color:#9aa0a6;
+	color:#9aa0a6;
+	cursor:default;
+}
+/* 轻提示 */
+.axu-toast {
+	position:fixed;
+	left:50%;
+	bottom:34px;
+	z-index:2000;
+	max-width:calc(100vw - 32px);
+	box-sizing:border-box;
+	padding:10px 16px;
+	border-radius:8px;
+	background:#111;
+	color:#fff;
+	font-size:13px;
+	line-height:1.5;
+	text-align:center;
+	box-shadow:0 6px 20px rgba(0,0,0,.22);
+	opacity:0;
+	visibility:hidden;
+	transform:translateX(-50%) translateY(8px);
+	transition:opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+	pointer-events:none;
+}
+.axu-toast.is-show {
+	opacity:1;
+	visibility:visible;
+	transform:translateX(-50%) translateY(0);
+	transition-delay:0s;
+}
+.axu-toast--err { background:#c62828; }
+html.dark-mode .axu-toast { background:#e8e8e8; color:#111; }
+html.dark-mode .axu-toast--err { background:#c62828; color:#fff; }
+html.dark-mode .topSerach.is-on { background:#3a2323; }
+
+/* ===== 网站留言弹窗 ===== */
+.axu-msg-modal {
+	position:fixed;
+	inset:0;
+	z-index:4000;
+	display:none;
+	align-items:center;
+	justify-content:center;
+	padding:16px;
+	background:rgba(0,0,0,.45);
+}
+.axu-msg-modal.is-open { display:flex; }
+.axu-msg-open { overflow:hidden; }
+.axu-msg-box {
+	position:relative;
+	width:min(520px, 94vw);
+	max-height:88vh;
+	overflow:auto;
+	box-sizing:border-box;
+	background:#fff;
+	border-radius:12px;
+	padding:26px 24px 22px;
+	box-shadow:0 12px 40px rgba(0,0,0,.2);
+}
+.axu-msg-close {
+	position:absolute;
+	right:14px;
+	top:12px;
+	border:0;
+	background:transparent;
+	font-size:26px;
+	line-height:1;
+	color:#999;
+	cursor:pointer;
+}
+.axu-msg-close:hover { color:#333; }
+.axu-msg-title { margin:0 0 6px; font-size:19px; color:#222; }
+.axu-msg-sub { margin:0 0 16px; font-size:12.5px; color:#888; line-height:1.6; }
+.axu-msg-tabs { display:flex; gap:8px; margin-bottom:14px; border-bottom:1px solid #eee; }
+.axu-msg-tabs button {
+	border:0;
+	background:transparent;
+	padding:8px 4px;
+	margin-bottom:-1px;
+	font-size:14px;
+	color:#666;
+	cursor:pointer;
+	border-bottom:2px solid transparent;
+}
+.axu-msg-tabs button.active { color:#07c160; font-weight:600; border-bottom-color:#07c160; }
+.axu-msg-count { font-weight:400; font-size:12px; color:#999; }
+.axu-msg-pane.hidden { display:none; }
+.axu-msg-types { display:flex; gap:10px; margin-bottom:12px; }
+.axu-msg-type {
+	flex:1;
+	display:flex;
+	align-items:center;
+	gap:8px;
+	padding:10px 12px;
+	border:1px solid #e6e6e6;
+	border-radius:8px;
+	cursor:pointer;
+	font-size:13px;
+	color:#333;
+}
+.axu-msg-type:has(input:checked) { border-color:#07c160; background:#f0faf5; }
+.axu-msg-type input { margin:0; }
+.axu-msg-type-t em { display:block; font-style:normal; font-size:11px; color:#999; margin-top:2px; }
+.axu-msg-nick, .axu-msg-text {
+	display:block;
+	width:100%;
+	box-sizing:border-box;
+	margin-bottom:10px;
+	padding:9px 12px;
+	border:1px solid #ddd;
+	border-radius:8px;
+	font-size:13.5px;
+	font-family:inherit;
+	color:#333;
+	background:#fff;
+}
+.axu-msg-text { resize:vertical; min-height:96px; line-height:1.6; }
+.axu-msg-nick:focus, .axu-msg-text:focus { outline:none; border-color:#07c160; }
+.axu-msg-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.axu-msg-status { font-size:12.5px; min-height:1.2em; color:#888; }
+.axu-msg-status.is-ok { color:#07c160; }
+.axu-msg-status.is-err { color:#e74c3c; }
+.axu-msg-submit {
+	flex-shrink:0;
+	border:0;
+	border-radius:8px;
+	background:#07c160;
+	color:#fff;
+	font-size:14px;
+	padding:9px 20px;
+	cursor:pointer;
+}
+.axu-msg-submit:hover { background:#06ad56; }
+.axu-msg-submit:disabled { background:#9ed9ba; cursor:default; }
+.axu-msg-list { display:flex; flex-direction:column; gap:10px; max-height:52vh; overflow:auto; }
+.axu-msg-empty { text-align:center; color:#999; font-size:13px; padding:22px 0; margin:0; }
+.axu-msg-item { padding:10px 12px; border:1px solid #eee; border-radius:8px; background:#fafbfa; }
+.axu-msg-item-h { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:5px; }
+.axu-msg-item-nick { font-size:12.5px; color:#07c160; font-weight:600; overflow-wrap:anywhere; word-break:break-word; }
+.axu-msg-item-time { font-size:11.5px; color:#999; }
+.axu-msg-item-c { font-size:13.5px; color:#333; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+/* 管理员回复块：缩进 + 左侧绿边，与访客留言区分 */
+.axu-msg-item-reply { margin-top:8px; padding:8px 10px; border-left:3px solid #07c160; border-radius:0 6px 6px 0; background:#f0faf4; }
+.axu-msg-item-reply .axu-msg-item-h { margin-bottom:3px; }
+.axu-msg-item-reply .axu-msg-item-nick { color:#07a94f; }
+html.dark-mode .axu-msg-item-reply { background:#223b30; border-left-color:#4fd18b; }
+html.dark-mode .axu-msg-item-reply .axu-msg-item-nick { color:#4fd18b; }
+html.dark-mode .axu-msg-modal { background:rgba(0,0,0,.6); }
+html.dark-mode .axu-msg-box { background:#2f3335; }
+html.dark-mode .axu-msg-title { color:#eee; }
+html.dark-mode .axu-msg-tabs { border-bottom-color:#3a3e40; }
+html.dark-mode .axu-msg-tabs button { color:#aaa; }
+html.dark-mode .axu-msg-type { border-color:#3a3e40; color:#ddd; }
+html.dark-mode .axu-msg-type:has(input:checked) { border-color:#07c160; background:#223b30; }
+html.dark-mode .axu-msg-nick, html.dark-mode .axu-msg-text { background:#26292b; color:#e6e6e6; border-color:#3a3e40; }
+html.dark-mode .axu-msg-item { background:#26292b; border-color:#3a3e40; }
+html.dark-mode .axu-msg-item-c { color:#ddd; }
+html.dark-mode .axu-msg-close { color:#888; }
+.axu-prod-meta { font-size:11.5px; color:#999; margin-top:4px; word-break:break-all; }
+.axu-msg-item-h .axu-msg-item-nick { text-decoration:none; }
+.axu-msg-item-h a.axu-msg-item-nick:hover { text-decoration:underline; }
+
+/* 首页「分类目录」入口块已按站点要求移除，相应样式一并删除。 */

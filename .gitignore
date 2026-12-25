@@ -25,6 +25,36 @@ AI_HANDOFF.md
 *.bak
 favicon.ico.bak
 b7e9d6a4f34c4f759d5e3b0a1c824f60.txt
+*.bak-sync*
+
+# AI 一次性诊断脚本与中间产物（曾含明文 FTP 密码，禁止入库）
+temp_*
+diff_analysis.txt
+diff_result.txt
+
+# 源站完整镜像（axutongxue.cn 的拷贝，含他人推广内容与统计 ID，仅本地作同步参考）
+source_index.html
+
+# 目录落地页与机器可读清单（由 nav.dat + scripts/_gen-dirpages.js 生成，属生成物不入库）
+d/
+llms-full.txt
+sitemap-dirs.xml
+
+# FTP/本地备份目录（含历史 config.php 副本，禁止入库）
+_ftp_backup_*
+_ftp_migrate_*
+_backup_2026*
+
+# 本地工作目录/内部资料（非公开）
+.trae/
+.agents/
+backups/
+tools/
+_tmp/
+_shots/
+downloads/
+screenshots/
+方案_*.md
 
 # 系统文件
 .DS_Store

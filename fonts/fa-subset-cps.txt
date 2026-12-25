@@ -1,0 +1,28 @@
+# Font Awesome 子集保留的码点(hex)。页面新增 fa-xxx 图标后需重跑 scripts/_subset-fa.py，
+# 否则该图标会静默变空白。原始字体: npm font-awesome@4.7.0 -> scripts/_fa-orig/
+f007
+f013
+f019
+f05a
+f05e
+f06b
+f071
+f07b
+f09b
+f0a1
+f0c1
+f0e6
+f0f6
+f0fa
+f10d
+f127
+f16a
+f179
+f17a
+f17b
+f1b2
+f1bb
+f1d7
+f241
+f26b
+f27b

@@ -4,6 +4,12 @@
   function shouldSkipDecorativeEffects() {
     if (document.hidden) return true;
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+    // 用户在设置面板中关闭装饰动效
+    if (window.axuSettings && typeof window.axuSettings.isEffectOff === "function") {
+      if (window.axuSettings.isEffectOff()) return true;
+    }
+    // 省流/省电：浏览器开启「数据节省」时不加载持续运行的彩带画布
+    if (navigator.connection && navigator.connection.saveData) return true;
     return false;
   }
 
@@ -39,7 +45,7 @@
     window.__axuIdleEffectsStarted = true;
     schedule(function () {
       if (shouldSkipDecorativeEffects()) return;
-      loadScript("js/ribbons.js?v=20260716000000");
+      loadScript("js/ribbons.js?v=20260919000000");
     });
   }
 
@@ -49,4 +55,15 @@
     start();
   }
   window.addEventListener("pageshow", start);
+
+  // 供设置面板"关闭装饰动效"控制：需要恢复时重新拉取彩带
+  function ensureRibbons() {
+    loadScript("js/ribbons.js?v=20260919000000");
+  }
+  if (window.axuFx && typeof window.axuFx.register === "function") {
+    window.axuFx.register("idle-ribbons", {
+      start: ensureRibbons,
+      stop: function () {}
+    });
+  }
 })();

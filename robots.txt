@@ -1,3 +1,6 @@
+# AI 爬虫可用的机器可读站点清单（llms.txt 规范）
+# llms.txt: https://axutongxue.com.cn/llms.txt
+
 User-agent: Googlebot
 Allow: /
 
@@ -56,11 +59,47 @@ User-agent: CCBot
 Allow: /
 Crawl-delay: 20
 
+# ===== 搜索型 AI 爬虫（用户提问时实时抓取，决定 AI 回答能否引用本站）=====
+# 与训练型爬虫区别：这类爬虫只在用户发起检索时才访问，延迟直接影响回答时效。
+# 不单独列出则会继承下方 `*` 的 Crawl-delay: 10，实时性明显变差。
+User-agent: Perplexity-User
+Allow: /
+Crawl-delay: 2
+
+User-agent: PerplexityBot
+Allow: /
+Crawl-delay: 2
+
+User-agent: DuckAssistBot
+Allow: /
+Crawl-delay: 2
+
+User-agent: Amazonbot
+Allow: /
+Crawl-delay: 2
+
+User-agent: Bytespider
+Allow: /
+Crawl-delay: 5
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Crawl-delay: 5
+
+User-agent: YouBot
+Allow: /
+Crawl-delay: 5
+
+User-agent: YandexBot
+Allow: /
+Crawl-delay: 5
+
 User-agent: *
 Allow: /
-Disallow: /AI_HANDOFF.md
-Disallow: /.reference/
-Disallow: /private/
+
+# 不再在此列出内部/后台路径：robots.txt 是公开文件，写 Disallow 等于把路径清单交给所有人，
+# 而 robots 本身也只是「请求不被抓取」的君子协定，挡不住直接访问。
+# 真正需要防抓取的页面请用页面内的 <meta name="robots" content="noindex, nofollow">（如 stats.html、go.html）。
 Crawl-delay: 10
 
 Sitemap: https://axutongxue.com.cn/sitemap.xml

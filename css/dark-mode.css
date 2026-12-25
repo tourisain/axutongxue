@@ -134,3 +134,59 @@ a {
   background: rgba(255, 255, 255, 0.12) !important;
   color: #fff !important;
 }
+
+/* ===== 设置图标 + 设置面板 深色适配 ===== */
+html.dark-mode .settings-icon { color: #ccc; }
+html.dark-mode .settings-icon:hover { color: #07c160; }
+html.dark-mode .axu-setting__backdrop { background: rgba(0,0,0,.6); }
+html.dark-mode .axu-setting__panel { background: #1e1f1f; border-left-color: #333; box-shadow: -8px 0 24px rgba(0,0,0,.5); }
+html.dark-mode .axu-setting__head { border-bottom-color: #333; }
+html.dark-mode .axu-setting__title { color: #eee; }
+html.dark-mode .axu-setting__close { color: #aaa; }
+html.dark-mode .axu-setting__close:hover { color: #fff; }
+html.dark-mode .axu-set-sec { border-bottom-color: #2c2d2d; }
+html.dark-mode .axu-set-title { color: #888; }
+html.dark-mode .axu-row__txt { color: #e6e6e6; }
+html.dark-mode .axu-row__txt em { color: #888; }
+html.dark-mode .axu-switch { background: #444; }
+html.dark-mode .axu-switch.axu-on { background: #ddd; }
+html.dark-mode .axu-switch.axu-on i { background: #111; }
+html.dark-mode .axu-fav { border-bottom-color: #2c2d2d; }
+html.dark-mode .axu-fav__link { color: #e6e6e6; }
+html.dark-mode .axu-fav__link:hover { color: #07c160; }
+html.dark-mode .axu-fav__rm { border-color: #444; color: #999; }
+html.dark-mode .axu-fav__rm:hover { color: #e74c3c; border-color: #e74c3c; }
+html.dark-mode .axu-favs__empty { color: #888; }
+html.dark-mode .axu-setting__foot { border-top-color: #333; }
+html.dark-mode .axu-btn { border-color: #444; color: #ccc; }
+html.dark-mode .axu-btn:hover { color: #e74c3c; border-color: #e74c3c; }
+html.dark-mode .axu-btn--ghost { color: #777; }
+html.dark-mode .axu-step__btn { background: #262727; border-color: #444; color: #ddd; }
+html.dark-mode .axu-step__btn:hover { border-color: #666; }
+html.dark-mode .axu-step__val { color: #ddd; }
+html.dark-mode .axu-seg { border-color: #444; }
+html.dark-mode .axu-seg__btn { background: #262727; border-color: #3a3b3b; color: #aaa; }
+html.dark-mode .axu-seg__btn.active { background: #ddd; color: #111; }
+html.dark-mode .axu-input { background: #262727; border-color: #444; color: #eee; }
+html.dark-mode .axu-input:focus { border-color: #eee; }
+html.dark-mode .axu-sync__status { color: #999; }
+html.dark-mode .axu-sync__note { color: #07c160; }
+html.dark-mode .axu-sync__note.axu-error { color: #e74c3c; }
+
+/* ===== 文章/内容页（.page-* 结构）深色适配 =====
+   这类页面自身内联样式用 #222/#666/#888 深色文字，且未做深色覆盖，
+   在深色背景下会与背景 #2e3234 融为一体（对比度 <1.3），链接又被全局
+   a{color:#fff} 强制变白，故在此统一修正。 */
+html.dark-mode .page-header { color: #e6e6e6; }
+html.dark-mode .page-header .site-brand { color: #9aa0a4; }
+html.dark-mode .page-wrap { color: #e6e6e6; }
+html.dark-mode .page-wrap h1,
+html.dark-mode .page-wrap h2,
+html.dark-mode .page-wrap h3 { color: #f5f6f6; }
+html.dark-mode .page-wrap .lead { color: #a8adb2; }
+html.dark-mode .page-footer { color: #9aa0a4; border-top-color: #3a3e40; }
+html.dark-mode .page-links { color: #9aa0a4; }
+html.dark-mode .page-header a,
+html.dark-mode .page-header a.back-home,
+html.dark-mode .page-footer a,
+html.dark-mode .page-links a { color: #07c160 !important; }
