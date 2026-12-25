@@ -153,11 +153,12 @@ npx serve .
 
 ## 许可证与商用授权
 
-本项目采用 **PolyForm Noncommercial License 1.0.0（非商业许可）**，完整条款见 [LICENSE](LICENSE)。
+本项目采用 **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International（CC BY-NC-SA 4.0，署名—非商业性使用—相同方式共享 4.0 国际）**，完整条款见 [LICENSE](LICENSE)。
 
-- **允许**：学习、研究、个人项目、教育/公益等非商业用途；复制、修改、二次创作和分发，但需保留原作者署名、本许可声明及 `Required Notice`。
+- **允许**：学习、研究、个人使用、修改、二次创作与非商业性分发；须署名原作者、注明是否修改，并以相同许可协议（CC BY-NC-SA 4.0）共享衍生作品。
 - **禁止**：未经作者书面授权的任何商业用途，包括出售、付费服务、商业项目部署、广告/流量变现等。
 - **商业授权**：如需商业使用，请先联系作者取得书面授权：**tourisain@163.com**。
+- **许可协议链接**：<https://creativecommons.org/licenses/by-nc-sa/4.0/>
 
 第三方资源说明：Font Awesome 图标字体遵循 SIL OFL 1.1（CSS 部分为 MIT）；站内收录的外部链接与第三方图片版权归各自站点所有。
 
