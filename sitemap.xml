@@ -3,12 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://axutongxue.com.cn/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://axutongxue.com.cn/site-icon-a.jpg</image:loc>
-      <image:title>阿虚同学的储物间头像</image:title>
+      <image:title>阿虚同学的储物间 - 中文互联网资源导航站</image:title>
+      <image:caption>阿虚同学的储物间：整理 AI 工具、电子书搜索、学习资料、设计素材与常用网站的中文资源导航站</image:caption>
     </image:image>
   </url>
   <url>
