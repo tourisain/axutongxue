@@ -153,6 +153,8 @@ npx serve .
 
 ## 许可证与商用授权
 
+Copyright (c) 2026 阿虚同学的储物间 (axutongxue.com.cn)
+
 本项目采用 **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International（CC BY-NC-SA 4.0，署名—非商业性使用—相同方式共享 4.0 国际）**，完整条款见 [LICENSE](LICENSE)。
 
 - **允许**：学习、研究、个人使用、修改、二次创作与非商业性分发；须署名原作者、注明是否修改，并以相同许可协议（CC BY-NC-SA 4.0）共享衍生作品。
